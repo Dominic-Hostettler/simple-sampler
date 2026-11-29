@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"os"
 	"regexp"
+	"strings"
 	"sync"
 	"time"
 
@@ -79,6 +80,12 @@ func (l *limiter) allow() bool {
 }
 
 func clientIP(r *http.Request) string {
+	// The app only sees the proxy's IP; the real client is the leftmost
+	// X-Forwarded-For entry. Trusted because the port is bound to localhost,
+	// so all requests arrive through Caddy, which sets the header.
+	if fwd, _, _ := strings.Cut(r.Header.Get("X-Forwarded-For"), ","); fwd != "" {
+		return strings.TrimSpace(fwd)
+	}
 	host, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
 		return r.RemoteAddr

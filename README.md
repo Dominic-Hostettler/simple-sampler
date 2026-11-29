@@ -34,7 +34,7 @@ The server doesn't know about instruments.
 ## Limits
 
 50 rooms, 16 clients per room, per IP 32 connections and 10 rooms, 50 messages/s per connection.
-Behind a reverse proxy the per-IP limits apply to all clients together.
+Behind a reverse proxy the client IP is read from `X-Forwarded-For`.
 
 ## Layout
 
