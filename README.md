@@ -21,6 +21,11 @@ go test ./...
 
 Go 1.27, no frontend build step. Install air with `go install github.com/air-verse/air@latest`.
 
+## Deploy
+
+Live at https://simple-sampler.w4c.ch. Runs via `docker compose up` in `/opt/projekte/simple-sampler`
+on the VPS; Caddy in front terminates TLS and proxies to :9090.
+
 ## Adding an instrument
 
 Add a module to `static/instruments/` (like `kick.js`) and list it in `instruments/index.js`.
